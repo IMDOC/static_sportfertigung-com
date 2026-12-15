@@ -4,4 +4,4 @@ Disallow: /_shell
 Disallow: /_shell.html
 
 Host: www.sportfertigung.com
-Sitemap: https://www.sportfertigung.com/sitemap.xml
+Sitemap: https://sportfertigung.com/sitemap.xml

@@ -132,28 +132,6 @@
         "环保",
         "市场"
       ]
-    },
-    {
-      "slug": "category-object-1",
-      "name": "Category object (1)",
-      "description": "Category object (1) articles, guides, and resources.",
-      "icon": "bi-folder",
-      "featured": false,
-      "parent_topic_ids": [],
-      "parent_topic_keywords": [
-        "category object (1)"
-      ],
-      "parent_topic_keywords_zh": [],
-      "seo": {
-        "title": "Category object (1) — Articles",
-        "description": "Expert articles and guides on Category object (1).",
-        "keywords": "category object (1)"
-      },
-      "hero": {
-        "h1": "Category object (1)",
-        "subtitle": "Expert articles and guides on Category object (1)."
-      },
-      "sections": []
     }
   ]
 }

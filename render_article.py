@@ -685,6 +685,7 @@ def build_articles_from_posts(site_root: Path) -> int:
     for slug, post in all_posts.items():
         try:
             html = render_article_from_json(post, shell, all_posts)
+            html = re.sub(r'https?://www\.sportfertigung\.com(?![\w.-])', 'https://sportfertigung.com', html)  # p14-hostfix: 规范主机=裸域（2026-12-15 项目14整改）
             (site_root / f'{slug}.html').write_text(html, encoding='utf-8')
             count += 1
         except Exception as e:
