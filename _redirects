@@ -2,3 +2,6 @@
 
 # 2026-12-15 项目14整改第1批：坏分类(ERP Category object)/重复文章 301
 /category/category-object-1  /blog  301
+# ERP 文章里的「联系我们」按钮历史上写死了 /contact-us，本站的联系入口是 /kontakt（ERP 自动加，勿删）
+/contact-us /kontakt 301
+/contact-us.html /kontakt 301
