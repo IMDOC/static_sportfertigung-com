@@ -615,6 +615,10 @@ def render_article_from_json(post: dict, shell_html: str, all_posts_by_slug: dic
     soup = BeautifulSoup(shell_html, 'lxml')
 
     title = post.get('title', '').strip()
+    # 去掉原文里的多余反斜杠引号（\\"），否则图片和链接地址会坏
+    post['body_html'] = (post.get('body_html') or '').replace('\\"', '"')
+    if isinstance(post.get('hero_image'), str):
+        post['hero_image'] = post['hero_image'].replace('\\"', '').strip('"')
     body = _normalize_body(title, post.get('body_html', ''))
 
     _inject_article_body(soup, body)

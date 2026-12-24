@@ -116,7 +116,7 @@
       "author": "Ryan Mitchell",
       "date": "2026-07-13",
       "category": "Herstellung",
-      "thumbnail": "\\\"https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/a4929622671d854db6698d5417115066.webp\\\"",
+      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/a4929622671d854db6698d5417115066.webp",
       "tags": [],
       "readTime": "7 Min. Lesezeit",
       "categorySlug": "herstellung",
@@ -133,7 +133,7 @@
       "author": "Ryan Mitchell",
       "date": "2026-07-12",
       "category": "Herstellung",
-      "thumbnail": "\\\"https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/9a2e81ebc61036f49d99635a8ae3a747.webp\\\"",
+      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/9a2e81ebc61036f49d99635a8ae3a747.webp",
       "tags": [],
       "readTime": "7 Min. Lesezeit",
       "categorySlug": "herstellung",
@@ -167,7 +167,7 @@
       "author": "Ryan Mitchell",
       "date": "2026-07-10",
       "category": "Beschaffungs-Guides",
-      "thumbnail": "\\\"https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/0af4b867-5e64-4907-8437-ab0340615bb3.png\\\"",
+      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/0af4b867-5e64-4907-8437-ab0340615bb3.png",
       "tags": [],
       "readTime": "7 Min. Lesezeit",
       "categorySlug": "beschaffungs-guides",
@@ -227,7 +227,7 @@
       "author": "Ryan Mitchell",
       "date": "2026-07-07",
       "category": "Branchentrends",
-      "thumbnail": "\\\"https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/58ec13eb-9cd6-45ff-b47d-e30cf2e74c41.png\\\"",
+      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/58ec13eb-9cd6-45ff-b47d-e30cf2e74c41.png",
       "tags": [],
       "readTime": "7 Min. Lesezeit",
       "categorySlug": "branchentrends",
@@ -244,7 +244,7 @@
       "author": "Ryan Mitchell",
       "date": "2026-07-06",
       "category": "Textiltechnologie",
-      "thumbnail": "\\\"https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/91da4a37036f65f6c9c635bb28932d67.webp\\\"",
+      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/91da4a37036f65f6c9c635bb28932d67.webp",
       "tags": [
         {
           "slug": "dri-fit-vs-baumwolle",
@@ -300,7 +300,7 @@
       "author": "Ryan Mitchell",
       "date": "2026-07-04",
       "category": "Branchentrends",
-      "thumbnail": "\\\"https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/550cf4ec-334b-44c8-be5f-17929b138db7.png\\\"",
+      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/550cf4ec-334b-44c8-be5f-17929b138db7.png",
       "tags": [
         {
           "slug": "athleisure-expansion",
@@ -326,7 +326,7 @@
       "author": "Ryan Mitchell",
       "date": "2026-07-03",
       "category": "Beschaffungs-Guides",
-      "thumbnail": "\\\"https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/7f2f5eb0-f53f-488d-ad9a-72ed19f9f29b.png\\\"",
+      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/7f2f5eb0-f53f-488d-ad9a-72ed19f9f29b.png",
       "tags": [
         {
           "slug": "gym-wear-gro-handel",
@@ -391,7 +391,7 @@
       "author": "Ryan Mitchell",
       "date": "2026-06-30",
       "category": "Sportbekleidung-Kategorien",
-      "thumbnail": "\\\"https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/65563513-753f-40e2-82bd-f5ffa468fb3d.png\\\"",
+      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/65563513-753f-40e2-82bd-f5ffa468fb3d.png",
       "tags": [],
       "readTime": "7 Min. Lesezeit",
       "categorySlug": "sportbekleidung-kategorien",
