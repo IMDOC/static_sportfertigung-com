@@ -24,8 +24,46 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 78,
+      "id": 80,
       "featured": true
+    },
+    {
+      "title": "Yoga-Kleidung im Test: Beste Leggings, Tops & BHs",
+      "slug": "yoga-kleidung-fur-deine-praxis-die-besten-leggings-tops-bhs-im-test",
+      "url": "/yoga-kleidung-fur-deine-praxis-die-besten-leggings-tops-bhs-im-test",
+      "excerpt": "Yoga-Leggings, Tops und BHs von Lululemon, Decathlon, Oysho & Co. im ehrlichen Praxistest – sortiert nach Flow, Hot Yoga, Restorative und Pilates Fusion.",
+      "author": "Ryan Mitchell",
+      "date": "2026-09-02",
+      "category": "Sportbekleidung-Kategorien",
+      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/f942c409a125a50b4030e8314e00b777.webp",
+      "tags": [
+        {
+          "slug": "yoga-kleidung-test",
+          "name": "yoga kleidung test"
+        },
+        {
+          "slug": "yoga-leggings-test",
+          "name": "yoga leggings test"
+        },
+        {
+          "slug": "yoga-bh-test",
+          "name": "yoga bh test"
+        },
+        {
+          "slug": "hot-yoga-kleidung",
+          "name": "hot yoga kleidung"
+        },
+        {
+          "slug": "yoga-tops-damen",
+          "name": "yoga tops damen"
+        }
+      ],
+      "readTime": "7 Min. Lesezeit",
+      "categorySlug": "sportbekleidung-kategorien",
+      "authorTitle": "Leiter Produktion & Beschaffung",
+      "authorSlug": "ryan-mitchell",
+      "id": 79,
+      "featured": false
     },
     {
       "title": "Stylische Leggings für Silvester: Outfit-Ideen für jede Feier",
@@ -41,7 +79,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 77,
+      "id": 78,
       "featured": false
     },
     {
@@ -63,7 +101,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 76,
+      "id": 77,
       "featured": false
     },
     {
@@ -80,7 +118,7 @@
       "categorySlug": "textiltechnologie",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 75,
+      "id": 76,
       "featured": false
     },
     {
@@ -106,7 +144,7 @@
       "categorySlug": "textiltechnologie",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 74,
+      "id": 75,
       "featured": false
     },
     {
@@ -128,7 +166,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 73,
+      "id": 74,
       "featured": false
     },
     {
@@ -174,7 +212,7 @@
       "categorySlug": "branchentrends",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 72,
+      "id": 73,
       "featured": false
     },
     {
@@ -196,7 +234,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 71,
+      "id": 72,
       "featured": false
     },
     {
@@ -234,7 +272,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 70,
+      "id": 71,
       "featured": false
     },
     {
@@ -256,7 +294,7 @@
       "categorySlug": "beschaffungs-guides",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 69,
+      "id": 70,
       "featured": false
     },
     {
@@ -273,7 +311,7 @@
       "categorySlug": "beschaffungs-guides",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 68,
+      "id": 69,
       "featured": false
     },
     {
@@ -290,7 +328,7 @@
       "categorySlug": "beschaffungs-guides",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 67,
+      "id": 68,
       "featured": false
     },
     {
@@ -307,7 +345,7 @@
       "categorySlug": "textiltechnologie",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 66,
+      "id": 67,
       "featured": false
     },
     {
@@ -324,7 +362,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 65,
+      "id": 66,
       "featured": false
     },
     {
@@ -341,7 +379,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 64,
+      "id": 65,
       "featured": false
     },
     {
@@ -367,7 +405,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 63,
+      "id": 64,
       "featured": false
     },
     {
@@ -384,7 +422,7 @@
       "categorySlug": "branchentrends",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 62,
+      "id": 63,
       "featured": false
     },
     {
@@ -410,7 +448,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 61,
+      "id": 62,
       "featured": false
     },
     {
@@ -427,29 +465,7 @@
       "categorySlug": "branchentrends",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 60,
-      "featured": false
-    },
-    {
-      "title": "Gym Wear für Männer: Der ultimative Style-Ratgeber",
-      "slug": "der-ultimative-ratgeber-fur-stilbewusste-manner-gym-wear-die-sitzt",
-      "url": "/der-ultimative-ratgeber-fur-stilbewusste-manner-gym-wear-die-sitzt",
-      "excerpt": "Der ultimative Gym-Wear-Guide für Männer: passende Trainingskleidung nach Körpertyp und Trainingsziel – für Kraft, Cardio und Beweglichkeit.",
-      "author": "Ryan Mitchell",
-      "date": "2026-08-08",
-      "category": "Sportbekleidung-Kategorien",
-      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/02ce228a-2a85-4a2e-96a1-8743abd71430.png",
-      "tags": [
-        {
-          "slug": "gym-wear-m-nner",
-          "name": "Gym Wear Männer"
-        }
-      ],
-      "readTime": "7 Min. Lesezeit",
-      "categorySlug": "sportbekleidung-kategorien",
-      "authorTitle": "Leiter Produktion & Beschaffung",
-      "authorSlug": "ryan-mitchell",
-      "id": 59,
+      "id": 61,
       "featured": false
     }
   ]

@@ -154,10 +154,15 @@ def _is_valid_article(data: dict) -> bool:
     return True
 
 
+def _is_test_page(p: Path, root: Path) -> bool:
+    """文件名带 -test 且 _posts/ 里没有同名文件的才算测试页；有同名文件的是正式文章（如 how-to-test-xxx）"""
+    return '-test' in p.stem and not (root / '_posts' / f'{p.stem}.json').exists()
+
+
 def scan_articles(root: Path) -> list[dict]:
     articles = []
     for p in sorted(root.glob('*.html')):
-        if p.name in SKIP_HTML_AT_ROOT or '-test' in p.stem:
+        if p.name in SKIP_HTML_AT_ROOT or _is_test_page(p, root):
             continue
         if p.name.startswith('_'):  # 跳过 _shell.html 等以下划线开头的 template 文件
             continue
@@ -167,7 +172,7 @@ def scan_articles(root: Path) -> list[dict]:
     blog_sub = root / 'blog'
     if blog_sub.is_dir():
         for p in sorted(blog_sub.glob('*.html')):
-            if '-test' in p.stem:
+            if _is_test_page(p, root):
                 continue
             data = parse_article(p)
             if _is_valid_article(data):

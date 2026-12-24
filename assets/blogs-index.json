@@ -1,5 +1,5 @@
 {
-  "totalBlogs": 78,
+  "totalBlogs": 80,
   "totalPages": 4,
   "postsPerPage": 20,
   "categories": [
@@ -16,12 +16,12 @@
     {
       "name": "Beschaffungs-Guides",
       "slug": "beschaffungs-guides",
-      "count": 16
+      "count": 17
     },
     {
       "name": "Sportbekleidung-Kategorien",
       "slug": "sportbekleidung-kategorien",
-      "count": 33
+      "count": 34
     },
     {
       "name": "Branchentrends",

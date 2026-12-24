@@ -2,6 +2,28 @@
   "pageNumber": 2,
   "blogs": [
     {
+      "title": "Gym Wear für Männer: Der ultimative Style-Ratgeber",
+      "slug": "der-ultimative-ratgeber-fur-stilbewusste-manner-gym-wear-die-sitzt",
+      "url": "/der-ultimative-ratgeber-fur-stilbewusste-manner-gym-wear-die-sitzt",
+      "excerpt": "Der ultimative Gym-Wear-Guide für Männer: passende Trainingskleidung nach Körpertyp und Trainingsziel – für Kraft, Cardio und Beweglichkeit.",
+      "author": "Ryan Mitchell",
+      "date": "2026-08-08",
+      "category": "Sportbekleidung-Kategorien",
+      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/02ce228a-2a85-4a2e-96a1-8743abd71430.png",
+      "tags": [
+        {
+          "slug": "gym-wear-m-nner",
+          "name": "Gym Wear Männer"
+        }
+      ],
+      "readTime": "7 Min. Lesezeit",
+      "categorySlug": "sportbekleidung-kategorien",
+      "authorTitle": "Leiter Produktion & Beschaffung",
+      "authorSlug": "ryan-mitchell",
+      "id": 60,
+      "featured": false
+    },
+    {
       "title": "Top 3 Sport-BH-Designs mit hohem Halt für Ihre Kollektion",
       "slug": "top-3-sport-bh-designs-mit-hohem-halt-die-ihre-kollektion-braucht",
       "url": "/top-3-sport-bh-designs-mit-hohem-halt-die-ihre-kollektion-braucht",
@@ -28,7 +50,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 58,
+      "id": 59,
       "featured": false
     },
     {
@@ -45,7 +67,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 57,
+      "id": 58,
       "featured": false
     },
     {
@@ -62,7 +84,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 56,
+      "id": 57,
       "featured": false
     },
     {
@@ -88,7 +110,7 @@
       "categorySlug": "textiltechnologie",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 55,
+      "id": 56,
       "featured": false
     },
     {
@@ -126,7 +148,7 @@
       "categorySlug": "beschaffungs-guides",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 54,
+      "id": 55,
       "featured": false
     },
     {
@@ -143,7 +165,7 @@
       "categorySlug": "textiltechnologie",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 53,
+      "id": 54,
       "featured": false
     },
     {
@@ -165,7 +187,7 @@
       "categorySlug": "sportbekleidung-kategorien",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 52,
+      "id": 53,
       "featured": false
     },
     {
@@ -182,7 +204,7 @@
       "categorySlug": "beschaffungs-guides",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 51,
+      "id": 52,
       "featured": false
     },
     {
@@ -199,7 +221,7 @@
       "categorySlug": "textiltechnologie",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 50,
+      "id": 51,
       "featured": false
     },
     {
@@ -225,7 +247,7 @@
       "categorySlug": "beschaffungs-guides",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
-      "id": 49,
+      "id": 50,
       "featured": false
     },
     {
@@ -245,6 +267,23 @@
       ],
       "readTime": "7 Min. Lesezeit",
       "categorySlug": "sportbekleidung-kategorien",
+      "authorTitle": "Leiter Produktion & Beschaffung",
+      "authorSlug": "ryan-mitchell",
+      "id": 49,
+      "featured": false
+    },
+    {
+      "title": "Nike Dri-Fit Breathe Run Test 2026: Lohnt sich der Kauf?",
+      "slug": "nike-dri-fit-breathe-run-t-shirt-test-2026-eigenschaften-vorteile-lohnt-sich-der",
+      "url": "/nike-dri-fit-breathe-run-t-shirt-test-2026-eigenschaften-vorteile-lohnt-sich-der",
+      "excerpt": "Nike Dri-Fit Breathe Run T-Shirt im Praxistest 2026: Atmungsaktivität, Feuchtigkeitsableitung, Vor- & Nachteile und ob sich der Kauf für Läufer wirklich lohnt.",
+      "author": "Ryan Mitchell",
+      "date": "2026-07-27",
+      "category": "Beschaffungs-Guides",
+      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/84ed9a50a7c19fd82ca114eac3a4b67a.webp",
+      "tags": [],
+      "readTime": "7 Min. Lesezeit",
+      "categorySlug": "beschaffungs-guides",
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
       "id": 48,
@@ -377,40 +416,6 @@
       "authorTitle": "Leiter Produktion & Beschaffung",
       "authorSlug": "ryan-mitchell",
       "id": 41,
-      "featured": false
-    },
-    {
-      "title": "Flachnaht vs. Überwindungsnaht: Beste Naht für Kompression",
-      "slug": "flachnaht-vs-uberwindungsnaht-welche-naht-ist-besser-fur-kompressionsbekleidung",
-      "url": "/flachnaht-vs-uberwindungsnaht-welche-naht-ist-besser-fur-kompressionsbekleidung",
-      "excerpt": "Flachnaht oder Überwindungsnaht? Erfahre, welche Naht bei Kompressionsbekleidung weniger scheuert, länger hält und wo sie optimal platziert wird.",
-      "author": "Ryan Mitchell",
-      "date": "2026-07-19",
-      "category": "Sportbekleidung-Kategorien",
-      "thumbnail": "https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/80ae0d23-819c-405f-bdf9-dc03e827fef6.png",
-      "tags": [],
-      "readTime": "7 Min. Lesezeit",
-      "categorySlug": "sportbekleidung-kategorien",
-      "authorTitle": "Leiter Produktion & Beschaffung",
-      "authorSlug": "ryan-mitchell",
-      "id": 40,
-      "featured": false
-    },
-    {
-      "title": "Stickerei vs. Hitzesiegel bei Uniformen: Vor- & Nachteile",
-      "slug": "stickerei-vs-hitzesiegel-bei-uniformen-vor-und-nachteile-im-vergleich",
-      "url": "/stickerei-vs-hitzesiegel-bei-uniformen-vor-und-nachteile-im-vergleich",
-      "excerpt": "Stickerei oder Hitzesiegel? Wir vergleichen Haltbarkeit, Kosten und Gewebeverträglichkeit – damit Sie die richtige Wahl für Ihre Uniformen treffen.",
-      "author": "Ryan Mitchell",
-      "date": "2026-07-18",
-      "category": "Beschaffungs-Guides",
-      "thumbnail": "https://img.berunactivewear.com/assets/images/og-home.jpg",
-      "tags": [],
-      "readTime": "7 Min. Lesezeit",
-      "categorySlug": "beschaffungs-guides",
-      "authorTitle": "Leiter Produktion & Beschaffung",
-      "authorSlug": "ryan-mitchell",
-      "id": 39,
       "featured": false
     }
   ]
