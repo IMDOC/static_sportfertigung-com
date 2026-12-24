@@ -6,9 +6,9 @@
     configFile: '/assets/footer-config.json',
 
     company: {
-      logo: '/assets/images/logo.svg',
+      logo: 'https://img.berunactivewear.com/assets/images/logo.svg',
       name: 'Sport Fertigung',
-      description: 'Custom activewear and sportswear manufacturer offering one-stop OEM/ODM production for global brands.',
+      description: 'Auftragsfertiger für maßgeschneiderte Sport- und Activewear: OEM/ODM-Produktion für globale Marken, Distributoren und Handelsmarken-Unternehmen. MOQ, Muster, QC- und Konformitätsunterlagen werden beim RFQ geteilt.',
       socialLinks: [
         { icon: 'linkedin', url: 'https://www.linkedin.com/company/sport-fertigung', label: 'LinkedIn' }
       ]
@@ -34,7 +34,7 @@
     contact: {
       title: 'Contact',
       email: 'sales@sportfertigung.com',
-      phone: '+86-138-0000-7212',
+      phone: '+86-159-0277-8636',
       address: 'Guangzhou, China',
       hours: 'Mo-Fr 9:00-18:00 (GMT+8)'
     },

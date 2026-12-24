@@ -206,3 +206,16 @@
     top: 0 !important;
   }
 }
+
+/* 手机上固定一行高：菜单按信息栏高度定位，信息栏变高就会盖住 logo 和菜单按钮 */
+@media (max-width: 768px) {
+  .tb-topbar { height: var(--tb-height, 45px); line-height: var(--tb-height, 45px); overflow: hidden; }
+  .tb-container { flex-direction: row; padding: 0 15px; gap: 10px; }
+  .tb-center { display: none; }
+  .tb-right { gap: 12px; }
+  .tb-contact-item span { white-space: nowrap; }
+}
+/* 窄屏放不下邮箱 */
+@media (max-width: 389px) {
+  .tb-contact-item[href^="mailto:"] { display: none; }
+}

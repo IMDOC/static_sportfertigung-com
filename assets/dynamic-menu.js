@@ -106,7 +106,7 @@
 
     setCSSVariables();
 
-    let container = document.getElementById(config.containerId);
+    let container = document.getElementById(config.containerId) || document.querySelector('.dm-menu');
 
     if (!container) {
 
@@ -248,6 +248,7 @@ const hasStaticContent = container.querySelector('.dm-nav');
         isMobileMenuOpen = !isMobileMenuOpen;
         this.classList.toggle('open');
         nav.classList.toggle('open');
+        positionMobileNav();
       });
     }
 
@@ -261,7 +262,9 @@ const hasStaticContent = container.querySelector('.dm-nav');
       });
     }
 
-    document.querySelectorAll('.dm-nav-link').forEach(link => {
+    // （带下拉的一级菜单除外：点它是展开子菜单，不能把整个菜单关掉）
+    // 子链接也要收起：点同一页的锚点不会换页，不收起会挡住内容
+    document.querySelectorAll('.dm-nav-link:not(.dm-dropdown-toggle), .dm-dropdown-item').forEach(link => {
       link.addEventListener('click', function() {
         if (window.innerWidth <= config.mobileBreakpoint && isMobileMenuOpen) {
           mobileToggle.click();
@@ -270,7 +273,27 @@ const hasStaticContent = container.querySelector('.dm-nav');
     });
   }
 
+  // ========== 移动端抽屉贴住菜单栏下沿 ==========
+  // 顶部信息栏有的页面显示、有的不显示，写死的 top 会让抽屉压住关闭按钮
+  function positionMobileNav() {
+    const menu = document.querySelector('.dm-menu');
+    const nav = document.getElementById('dmNav');
+    if (!menu || !nav) return;
+    if (isMobileMenuOpen && window.innerWidth <= config.mobileBreakpoint) {
+      const bottom = Math.max(0, Math.round(menu.getBoundingClientRect().bottom));
+      // 抽屉是 absolute 定位时，top 从它的定位祖先算起
+      const parent = getComputedStyle(nav).position === 'fixed' ? null : nav.offsetParent;
+      const top = parent ? bottom - Math.round(parent.getBoundingClientRect().top) - parent.clientTop : bottom;
+      nav.style.setProperty('top', `${top}px`, 'important');
+      nav.style.setProperty('max-height', `calc(100vh - ${bottom}px)`, 'important');
+    } else {
+      nav.style.removeProperty('top');
+      nav.style.removeProperty('max-height');
+    }
+  }
+
   function handleScroll() {
+    if (isMobileMenuOpen) positionMobileNav();
     const menu = document.querySelector('.dm-menu');
     if (menu) {
       if (window.scrollY > 50) {

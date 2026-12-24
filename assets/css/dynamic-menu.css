@@ -333,8 +333,9 @@
     transition: max-height 0.3s ease;
   }
 
+  /* 不限高：写死 500px 时，11 项以上的子菜单末尾几项会被截掉点不到 */
   .dm-dropdown.open .dm-dropdown-menu {
-    max-height: 500px;
+    max-height: none;
   }
 
   .dm-dropdown-toggle::after {
@@ -346,9 +347,23 @@
     display: none;
   }
 
-  /* 移动端隐藏 Logo 文字 */
-  .dm-logo-text {
+  /* 有 Logo 图片时才隐藏文字；只有文字的站要留着，否则页头是空的 */
+  .dm-logo img ~ .dm-logo-text {
     display: none;
+  }
+
+  /* 公司名太长时省略，别把页面撑宽 */
+  .dm-logo {
+    flex-shrink: 1;
+    min-width: 0;
+    margin-right: 12px;
+    font-size: 20px;
+  }
+
+  .dm-logo-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

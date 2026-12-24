@@ -9,10 +9,10 @@
       { icon: 'linkedin', url: 'https://www.linkedin.com/company/sport-fertigung', label: 'LinkedIn' }
     ],
 
-    message: 'Vêtements de Sport Personnalisés OEM/ODM | 12 lignes de production | Fichiers QC disponibles lors du RFQ',
+    message: 'Sportbekleidung nach Maß OEM/ODM | 12 Produktionslinien | QC-Unterlagen beim RFQ',
 
     contacts: {
-      phone: '+86-138-0000-7212',
+      phone: '+86-159-0277-8636',
       email: 'sales@sportfertigung.com'
     },
 
