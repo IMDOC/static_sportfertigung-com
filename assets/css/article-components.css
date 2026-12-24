@@ -238,3 +238,11 @@
         font-size: 1.25rem;
     }
 }
+
+/* 正文里的 YouTube 播放器写死 560 宽，手机上会把整页撑宽：随屏幕缩放 */
+.article-content iframe[width="560"] {
+    width: 560px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}

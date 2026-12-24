@@ -525,7 +525,7 @@ def _inject_plan_blocks(soup, post: dict, all_posts_by_slug: dict):
             thumb = html_escape(rp.get('hero_image', ''))
             rel_html += (
                 f'<a href="/{slug}" class="related-posts-card">'
-                f'<img src="{thumb}" alt="{title}" loading="lazy">'
+                (f'<img src="{thumb}" alt="{title}" loading="lazy">' if thumb else '') +
                 f'<div class="related-posts-card-body"><h3>{title}</h3></div></a>'
             )
         rel_html += '</div></section>'
