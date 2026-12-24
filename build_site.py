@@ -35,7 +35,7 @@ from pathlib import Path
 
 
 POSTS_PER_PAGE = 20
-DEFAULT_THUMBNAIL = 'https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/372f5478573476c5de199e50a54e8b4e.webp'
+DEFAULT_THUMBNAIL = 'https://img.berunactivewear.com/assets/images/hero-factory-bg.webp'
 
 SKIP_HTML_AT_ROOT = {'blog.html', 'blogs.html', 'index.html', 'about-us.html',
                      'about.html', 'contact-us.html', 'contact.html', 'faq.html',
@@ -559,7 +559,7 @@ def ssr_category_pages(root: Path, articles: list[dict], categories_manifest: di
 
 DEFAULT_BG_IMAGES = {
     'manufacturing': 'https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/48760783e9cf8297fc0198ed731b3d67.webp',
-    'fabric-technology': 'https://docerp.s3.us-west-1.amazonaws.com/images/p_14/d_default/372f5478573476c5de199e50a54e8b4e.webp',
+    'fabric-technology': 'https://img.berunactivewear.com/assets/images/hero-factory-bg.webp',
 }
 
 DEFAULT_TAG_BG_IMAGE = '/assets/images/tag-hero-bg.webp'
