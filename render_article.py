@@ -430,10 +430,10 @@ def _ensure_inquiry_form(soup, brand_name: str = '', domain: str = ''):
   <p style="font-size:0.85rem;color:#666;margin-bottom:14px;">Senden Sie Ihre Spezifikationen — wir antworten innerhalb von 24 Stunden mit einem werksdirekten Angebot.</p>
   <form id="articleInquiryForm" class="inquiry-form" style="display:flex;flex-direction:column;gap:10px;">
     <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
-    <input type="text" name="name" placeholder="Ihr Name *" required class="form-control" style="padding:8px 12px;border:1px solid #dee2e6;border-radius:6px;font-size:0.9rem;">
+    <input type="text" name="name" placeholder="Ihr Name" class="form-control" style="padding:8px 12px;border:1px solid #dee2e6;border-radius:6px;font-size:0.9rem;">
     <input type="email" name="email" placeholder="E-Mail *" required class="form-control" style="padding:8px 12px;border:1px solid #dee2e6;border-radius:6px;font-size:0.9rem;">
-    <input type="text" name="company" placeholder="Firma / Marke" class="form-control" style="padding:8px 12px;border:1px solid #dee2e6;border-radius:6px;font-size:0.9rem;">
-    <textarea name="message" placeholder="Was möchten Sie produzieren? (Stoff, MOQ, Liefertermin)" rows="3" class="form-control" style="padding:8px 12px;border:1px solid #dee2e6;border-radius:6px;font-size:0.9rem;resize:vertical;"></textarea>
+    <input type="tel" name="phone" placeholder="Telefon / WhatsApp (optional)" class="form-control" style="padding:8px 12px;border:1px solid #dee2e6;border-radius:6px;font-size:0.9rem;">
+    <textarea name="message" placeholder="Was brauchen Sie, wie viele Stück und bis wann? *" required rows="3" class="form-control" style="padding:8px 12px;border:1px solid #dee2e6;border-radius:6px;font-size:0.9rem;resize:vertical;"></textarea>
     <button type="submit" style="background:#18181B;color:#fff;border:none;border-radius:6px;padding:10px;font-weight:600;cursor:pointer;">Angebot anfordern</button>
   </form>
   <script>
@@ -453,10 +453,11 @@ def _ensure_inquiry_form(soup, brand_name: str = '', domain: str = ''):
           body: JSON.stringify({{
             domain: '{domain or "example.com"}',
             form_type: 'inquiry',
-            form_data: {{ name: f.name.value, email: f.email.value, company: f.company.value, message: f.message.value }},
+            form_data: {{ name: f.name.value, email: f.email.value, phone: f.phone.value, message: f.message.value }},
             honeypot: f.website.value,
             submission_time: Math.floor((Date.now() - loaded)/1000),
             page_url: location.href,
+            page_title: document.title,
           }})
         }});
         var d = await r.json();

@@ -83,7 +83,13 @@
       miniNum1: '2 jours', miniLbl1: 'première réponse',
       miniNum2: 'NDA', miniLbl2: 'sur demande',
       trust: 'Réponse sous 2 jours ouvrés · NDA sur demande · Frais d\'échantillon offerts après la première commande'
-    }, de: {}, pt: {}, it: {}, ja: {}, ar: {}
+    }, de: {
+      nameLabel: 'Name', namePlaceholder: 'Ihr Name',
+      emailLabel: 'E-Mail', emailPlaceholder: 'sie@firma.com',
+      phoneLabel: 'Telefon / WhatsApp (optional)', phonePlaceholder: '+49 170 0000000',
+      msgLabel: 'Nachricht', msgPlaceholder: 'Was brauchen Sie, wie viele Stück und bis wann?',
+      button: 'Anfrage senden'
+    }, pt: {}, it: {}, ja: {}, ar: {}
   };
 
   var RTL_LANGS = { ar: 1, he: 1, fa: 1, ur: 1 };
@@ -272,8 +278,8 @@
             '<input class="fw-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
             '<div class="fw-fields">' +
               '<div class="fw-field">' +
-                '<label class="fw-label" for="' + uid + '-name">' + escapeHtml(t.nameLabel) + ' <span class="fw-req">*</span></label>' +
-                '<input class="fw-input" type="text" id="' + uid + '-name" name="name" required placeholder="' + escapeAttr(t.namePlaceholder) + '">' +
+                '<label class="fw-label" for="' + uid + '-name">' + escapeHtml(t.nameLabel) + '</label>' +
+                '<input class="fw-input" type="text" id="' + uid + '-name" name="name" placeholder="' + escapeAttr(t.namePlaceholder) + '">' +
               '</div>' +
               '<div class="fw-field">' +
                 '<label class="fw-label" for="' + uid + '-email">' + escapeHtml(t.emailLabel) + ' <span class="fw-req">*</span></label>' +
@@ -355,6 +361,7 @@
         domain: location.hostname,
         form_type: 'inquiry',
         page_url: location.href,
+        page_title: document.title,
         honeypot: '',
         submission_time: Math.floor((Date.now() - loadedAt) / 1000),
         form_data: {}
