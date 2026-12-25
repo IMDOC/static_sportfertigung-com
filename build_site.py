@@ -978,24 +978,59 @@ def _sitemap_entry_priority(rel_path: str) -> tuple[str, float]:
     return 'monthly', 0.6
 
 
+def _content_hash(raw: str, is_post: bool) -> str:
+    """正文可见文字的指纹：页眉页脚、表单、脚本、图片地址变了都不算改正文。"""
+    import hashlib
+    from html import unescape
+    if is_post:
+        d = json.loads(raw)
+        raw = f"{d.get('title', '')} {d.get('body_html', '')}"
+    else:
+        m = re.search(r'<main\b.*?</main>', raw, re.S) or re.search(r'<body\b.*', raw, re.S)
+        raw = m.group(0) if m else raw
+    raw = re.sub(r'<!--.*?-->', ' ', raw, flags=re.S)
+    raw = re.sub(r'<(script|style|form|footer|header)\b.*?</\1>', ' ', raw, flags=re.S)
+    text = ' '.join(unescape(re.sub(r'<[^>]+>', ' ', raw)).split())
+    return hashlib.sha1(text.encode('utf-8')).hexdigest()[:12]
+
+
+def _content_dates(root: Path, pages: dict) -> dict:
+    """每页正文最后修改日期。账本 assets/lastmod.json：指纹没变沿用旧日期，变了才记今天。"""
+    from datetime import date as _date
+    ledger_path = root / 'assets' / 'lastmod.json'
+    old = json.loads(ledger_path.read_text(encoding='utf-8')) if ledger_path.exists() else {}
+    today = _date.today().isoformat()
+    new = {}
+    for url, html_path in pages.items():
+        post = root / '_posts' / f'{html_path.stem}.json'
+        is_post = html_path.parent == root and post.exists()
+        raw = (post if is_post else html_path).read_text(encoding='utf-8')
+        h = _content_hash(raw, is_post)
+        prev = old.get(url)
+        new[url] = {'hash': h, 'date': prev['date'] if prev and prev['hash'] == h else today}
+    if new != old:
+        ledger_path.write_text(json.dumps(new, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    return {u: v['date'] for u, v in new.items()}
+
+
 def write_sitemap(root: Path, domain: str) -> int:
-    from datetime import datetime as _dt
     base = f'https://{domain}' if domain and not domain.startswith('http') else (domain or '')
     if not base:
         return 0
 
-    entries: list[tuple[str, str, str, float]] = []  # (loc, lastmod, changefreq, priority)
+    entries: list[tuple[str, str, str, float]] = []  # (loc, url_path, changefreq, priority)
+    pages: dict[str, Path] = {}
 
     def add(html_path: Path, url_path: str):
         if html_path.name in SITEMAP_SKIP:
             return
         if _page_is_noindex(html_path):
             return
-        lastmod = _dt.fromtimestamp(html_path.stat().st_mtime).strftime('%Y-%m-%d')
         rel = url_path.lstrip('/')
         freq, pri = _sitemap_entry_priority(rel or 'index')
         loc = f'{base}/{rel}'.rstrip('/') if rel else f'{base}/'
-        entries.append((loc, lastmod, freq, pri))
+        pages[url_path] = html_path
+        entries.append((loc, url_path, freq, pri))
 
     # Root-level HTML pages (excluding partials / 404 / etc.)
     for p in sorted(root.glob('*.html')):
@@ -1015,9 +1050,10 @@ def write_sitemap(root: Path, domain: str) -> int:
     entries.sort(key=lambda e: (-e[3], e[0]))  # priority desc, then alphabetical
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for loc, lastmod, freq, pri in entries:
+    dates = _content_dates(root, pages)
+    for loc, url_path, freq, pri in entries:
         lines.append(f'  <url>\n    <loc>{html_escape(loc)}</loc>\n'
-                     f'    <lastmod>{lastmod}</lastmod>\n'
+                     f'    <lastmod>{dates[url_path]}</lastmod>\n'
                      f'    <changefreq>{freq}</changefreq>\n'
                      f'    <priority>{pri:.1f}</priority>\n  </url>')
     lines.append('</urlset>')
