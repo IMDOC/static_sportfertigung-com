@@ -15,6 +15,10 @@
  *   5. 表单：提交时塞隐藏字段（kk_* + 归因字段）；JSON 提交到 form.lianf.com 时顶层补归因字段；
  *      ERP 收到表单自动补 form 转化事件，这里只在提交成功后报 Google Ads 表单转化
  *
+ * data-no-storage="1"（ERP 里按网站开，默认没有，公告 #169）：访客电脑上什么都不读不写（Cookie / localStorage 都不碰），
+ *   Google Ads / GA4 也不加载。访客编号由统计服务按「IP + 浏览器 + 当天日期」算好返回，只留在当前页面的内存里；
+ *   从哪来、第一次打开哪页，由 ERP 收到表单时按这个编号去统计库里查。
+ *
  * ⛔ 任何异常都吞掉，统计挂了页面照常；本地预览 / *.pages.dev / 爬虫不上报。
  */
 (function () {
@@ -26,7 +30,8 @@
     var SK = attr('data-site-key');
     var H = (attr('data-host') || 'https://stats.kkbaba.com').replace(/\/$/, '');
     var EP = SK ? (attr('data-api') || 'https://tools.kikimami.com').replace(/\/$/, '') + '/ads/api/event/public/' + SK + '/' : '';
-    var GADS = attr('data-gads'), GA4 = attr('data-ga4'), LABELS = {};
+    var NS = attr('data-no-storage') === '1';
+    var GADS = NS ? '' : attr('data-gads'), GA4 = NS ? '' : attr('data-ga4'), LABELS = {};
     try { LABELS = JSON.parse(attr('data-gads-labels') || '{}') || {}; } catch (e) {}
     if (!W && !SK) return;
     var host = location.hostname;
@@ -34,7 +39,7 @@
     if (/bot|crawl|spider|slurp|headless|lighthouse|pingdom|gtmetrix/i.test(navigator.userAgent)) return;
 
     var ls = null;
-    try { ls = window.localStorage; } catch (e) {}
+    try { ls = NS ? null : window.localStorage; } catch (e) {}
     function get(k) { try { return ls ? ls.getItem(k) : null; } catch (e) { return null; } }
     function set(k, v) { try { if (ls) ls.setItem(k, v); } catch (e) {} }
     function q(n) { try { return new URLSearchParams(location.search).get(n) || ''; } catch (e) { return ''; } }
@@ -43,8 +48,9 @@
 
     // ── kk_attr Cookie：访客 id + 归因（写在注册域上） ──
     var COOKIE = 'kk_attr', DAYS = 90;
-    function getC() { try { var m = document.cookie.match(/(?:^|; )kk_attr=([^;]*)/); return m ? JSON.parse(decodeURIComponent(m[1])) : null; } catch (e) { return null; } }
+    function getC() { if (NS) return null; try { var m = document.cookie.match(/(?:^|; )kk_attr=([^;]*)/); return m ? JSON.parse(decodeURIComponent(m[1])) : null; } catch (e) { return null; } }
     function setC(o) {
+      if (NS) return;
       try {
         var d = new Date(); d.setTime(d.getTime() + DAYS * 864e5);
         var dm = /^[\d.]+$/.test(host) ? '' : '.' + host.replace(/^www\./, '');
@@ -56,8 +62,8 @@
     function utmNow() { return { source: q('utm_source'), medium: q('utm_medium'), campaign: q('utm_campaign'), term: q('utm_term'), content: q('utm_content') }; }
     var A = getC() || {};
     // 老访客沿用 v1 存在 localStorage 的 id，Umami 里的访客不断档
-    if (!A.visitor_id) A.visitor_id = get('_kk_vid') || ('v_' + rid(12));
-    var VID = A.visitor_id;
+    if (!A.visitor_id && !NS) A.visitor_id = get('_kk_vid') || ('v_' + rid(12));
+    var VID = A.visitor_id || ''; // 不存东西的站：先空着，统计服务返回后才有
     set('_kk_vid', VID);
     var gc = q('gclid'), gb = q('gbraid'), wb = q('wbraid');
     if (gc || gb || wb) {
@@ -70,7 +76,7 @@
       var c = getC() || A, u = c.utm || {};
       return { visitor_id: c.visitor_id || VID, gclid: c.gclid || '', gbraid: c.gbraid || '', wbraid: c.wbraid || '',
         utm_source: u.source || '', utm_medium: u.medium || '', utm_campaign: u.campaign || '', utm_term: u.term || '',
-        utm_content: u.content || '', landing_url: c.landing_url || '', ref_code: c.last_ref || '' };
+        utm_content: u.content || '', landing_url: NS && !first.lp ? '' : c.landing_url || '', ref_code: c.last_ref || '' };
     }
     // 首次触达（v1 字段，表单 kk_landing / kk_referrer / kk_query 用）
     var first = null;
@@ -78,6 +84,8 @@
     if (!first) {
       first = { lp: location.pathname, ref: document.referrer || '', q: location.search || '', t: Date.now() };
       set('_kk_first', JSON.stringify(first));
+      // 不存东西的站，第二页起不知道最初从哪来：留空，由 ERP 去统计库里查，⛔ 别把本站上一页当成来源
+      if (NS && first.ref.split('/')[2] === location.host) first = { lp: '', ref: '', q: '' };
     }
 
     // ── Google Ads / GA4：网站配置了才加载 ──
@@ -106,13 +114,14 @@
 
     // ── Umami ──
     var cache = null;
-    function send(name, data) {
+    function send(name, data, done) {
       if (!W) return;
       try {
         var p = {
           website: W, hostname: host, screen: screen.width + 'x' + screen.height,
           language: navigator.language, title: document.title,
-          url: location.pathname + location.search, referrer: document.referrer || '', id: VID
+          url: location.pathname + location.search, referrer: document.referrer || '',
+          id: NS ? 'd_' + now().slice(0, 10) : VID // 只有日期，所有访客当天都一样，让编号每天换一次
         };
         if (name) { p.name = name; p.data = data || {}; }
         var h = { 'Content-Type': 'application/json', 'x-umami-website-id': W, 'x-umami-hostname': host };
@@ -120,7 +129,10 @@
         fetch(H + '/api/send', {
           method: 'POST', body: JSON.stringify({ type: 'event', payload: p }),
           headers: h, keepalive: true, credentials: 'omit'
-        }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.cache) cache = j.cache; }).catch(function () {});
+        }).then(function (r) { return r.json(); }).then(function (j) { 
+          if (j && j.cache) cache = j.cache;
+          if (NS && j && j.sessionId) { VID = A.visitor_id = 's_' + j.sessionId; if (done) done(); }
+        }).catch(function () {});
       } catch (e) {}
     }
 
@@ -150,8 +162,9 @@
     }
     window.kkAttr = at;
 
-    send(); // 页面浏览
-    if (gc || gb || wb) post('ad_landing'); // 广告落地：只做分母和归因锚点，ERP 按访客+点击 id 去重
+    var land = function () { if (gc || gb || wb) post('ad_landing'); };
+    send('', null, land); // 页面浏览
+    if (!NS) land(); // 广告落地：只做分母和归因锚点，ERP 按访客+点击 id 去重
 
     // ── 点击：事件委托，插件后加载 / 动态生成的按钮也能抓到 ──
     document.addEventListener('click', function (e) {
