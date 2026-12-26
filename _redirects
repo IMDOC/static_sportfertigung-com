@@ -5,3 +5,7 @@
 # ERP 文章里的「联系我们」按钮历史上写死了 /contact-us，本站的联系入口是 /kontakt（ERP 自动加，勿删）
 /contact-us /kontakt 301
 /contact-us.html /kontakt 301
+# 2026-12-27 旧链接 404 修复（ERP 任务 #9759）
+/contact /kontakt 301
+/contact/ /kontakt 301
+/contact.html /kontakt 301
