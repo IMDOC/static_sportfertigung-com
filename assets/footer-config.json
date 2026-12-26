@@ -74,6 +74,10 @@
           "url": "/haeufige-fragen"
         },
         {
+          "text": "Blog",
+          "url": "/blog"
+        },
+        {
           "text": "Kontakt",
           "url": "/kontakt"
         }
