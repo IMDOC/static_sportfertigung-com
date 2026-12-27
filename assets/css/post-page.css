@@ -48,13 +48,13 @@
 .sidebar-cta .btn-primary {
     background: #DC2626;
     border-color: #DC2626;
-    color: #1F2937;
+    color: #fff;
     font-weight: 700;
 }
 .sidebar-cta .btn-primary:hover {
     background: #B91C1C;
     border-color: #B91C1C;
-    color: #1F2937;
+    color: #fff;
 }
 
 /* YouTube / Vimeo embed — responsive 16:9 wrapper */
