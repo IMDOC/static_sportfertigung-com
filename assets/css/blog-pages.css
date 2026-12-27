@@ -553,3 +553,9 @@ body {
     .page-hero-subtitle { font-size: 1rem; }
     .page-hero-badge { font-size: 0.72rem; padding: 0.4rem 1rem; }
 }
+
+/* 侧栏询价框：侧栏高度有限，各块不许被压扁；询价框固定在侧栏底部，按钮一直看得见（只管电脑，手机上侧栏在正文下面） */
+@media (min-width: 992px) {
+    .blog-sidebar > * { flex-shrink: 0; }
+    .blog-sidebar > .sidebar-cta { position: sticky; bottom: 0; z-index: 2; }
+}

@@ -647,7 +647,7 @@ CATEGORY_PAGE_TEMPLATE = '''<!DOCTYPE html>
     <link rel="stylesheet" href="/assets/css/topbar.css?v=20260419-4">
     <link rel="stylesheet" href="/assets/css/dynamic-menu.css?v=20260419-4">
     <link rel="stylesheet" href="/assets/css/blog-card.css?v=20260419-4">
-    <link rel="stylesheet" href="/assets/css/blog-pages.css?v=20260419-4">
+    <link rel="stylesheet" href="/assets/css/blog-pages.css?v=20261227-1">
 
     <script>window.topBarConfig = {topbar_config};</script>
     <script>
@@ -772,7 +772,7 @@ TAG_PAGE_TEMPLATE = '''<!DOCTYPE html>
     <link rel="stylesheet" href="/assets/css/topbar.css?v=20260419-4">
     <link rel="stylesheet" href="/assets/css/dynamic-menu.css?v=20260419-4">
     <link rel="stylesheet" href="/assets/css/blog-card.css?v=20260419-4">
-    <link rel="stylesheet" href="/assets/css/blog-pages.css?v=20260419-4">
+    <link rel="stylesheet" href="/assets/css/blog-pages.css?v=20261227-1">
 
     <script>
         window.topBarConfig = {topbar_config};
