@@ -396,3 +396,39 @@
     background: rgba(0, 0, 0, 0.1);
   }
 }
+
+/* 2026-12-27 769–1599px：菜单加右边按钮按原间距要约 1200–1310px，右边几项会被切掉；按宽度收紧间距 */
+@media (min-width: 769px) and (max-width: 1599px) {
+  .dm-logo { margin-right: 10px; }
+  .dm-nav { gap: 4px; margin-left: 12px; }
+  .dm-nav-link { padding: 10px 12px; }
+  .dm-cta-button { padding: 10px 20px; margin-left: 12px; }
+}
+@media (min-width: 769px) and (max-width: 1199px) {
+  .dm-logo { margin-right: 4px; }
+  /* 标志图里已有公司名，旁边的文字先收起，手机上也是这样 */
+  .dm-logo img ~ .dm-logo-text { display: none; }
+  .dm-nav { gap: 2px; margin-left: 6px; }
+  .dm-nav-link { padding: 10px 6px; font-size: 14px; }
+  .dm-cta-button { padding: 10px 14px; margin-left: 8px; font-size: 14px; }
+  /* 顶栏那句话折成两行时不再被切：收小字号和行高 */
+  .tb-topbar .tb-center { padding: 0 10px; line-height: 1.3; }
+  .tb-topbar .tb-message { display: inline-block; font-size: 12px; }
+  .tb-topbar .tb-right { gap: 12px; }
+  .tb-topbar .tb-contact-item { font-size: 12px; white-space: nowrap; }
+}
+@media (min-width: 769px) and (max-width: 991px) {
+  .dm-container { padding: 0 12px; }
+  .dm-logo img { height: 32px; }
+  /* 只有文字标志的站字号写在标签上，要用 !important 才盖得住 */
+  .dm-logo-text { font-size: 15px !important; }
+  .dm-nav { gap: 0; margin-left: 4px; }
+  .dm-nav-link { padding: 10px 4px; font-size: 13px; }
+  .dm-dropdown-toggle::after { margin-left: 3px; font-size: 8px; }
+  .dm-cta-button { padding: 10px 8px; margin-left: 4px; font-size: 12px; }
+  .tb-topbar .tb-message { font-size: 11px; }
+}
+/* 页脚 5 栏在这段宽度最少要 866px，会把整页撑宽，改成 3 栏 */
+@media (min-width: 769px) and (max-width: 899px) {
+  .ft-footer .ft-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

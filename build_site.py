@@ -645,7 +645,7 @@ CATEGORY_PAGE_TEMPLATE = '''<!DOCTYPE html>
     <link href="/assets/css/bootstrap-icons.min.css" rel="stylesheet">
     <link href="/assets/css/global.css" rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/topbar.css?v=20260419-4">
-    <link rel="stylesheet" href="/assets/css/dynamic-menu.css?v=20260419-4">
+    <link rel="stylesheet" href="/assets/css/dynamic-menu.css?v=20261227-2">
     <link rel="stylesheet" href="/assets/css/blog-card.css?v=20260419-4">
     <link rel="stylesheet" href="/assets/css/blog-pages.css?v=20261227-1">
 
@@ -770,7 +770,7 @@ TAG_PAGE_TEMPLATE = '''<!DOCTYPE html>
     <link href="/assets/css/bootstrap-icons.min.css" rel="stylesheet">
     <link href="/assets/css/global.css" rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/topbar.css?v=20260419-4">
-    <link rel="stylesheet" href="/assets/css/dynamic-menu.css?v=20260419-4">
+    <link rel="stylesheet" href="/assets/css/dynamic-menu.css?v=20261227-2">
     <link rel="stylesheet" href="/assets/css/blog-card.css?v=20260419-4">
     <link rel="stylesheet" href="/assets/css/blog-pages.css?v=20261227-1">
 
