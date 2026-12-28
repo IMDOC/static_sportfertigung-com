@@ -1040,8 +1040,9 @@ def write_sitemap(root: Path, domain: str) -> int:
         url = '/' if slug == 'index' else f'/{slug}'
         add(p, url)
 
-    # Sub-folders: blog/, category/, tag/, author/ + landing subdirs (produkte/, leistungen/)
-    for sub in ('blog', 'category', 'tag', 'author', 'produkte', 'leistungen'):
+    # Sub-folders: blog/, category/ + landing subdirs (produkte/, leistungen/)
+    # 标签页、作者页只有文章列表，不进网站地图（#11026）；页面照常生成、能打开
+    for sub in ('blog', 'category', 'produkte', 'leistungen'):
         sub_dir = root / sub
         if sub_dir.is_dir():
             for p in sorted(sub_dir.glob('*.html')):
