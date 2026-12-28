@@ -234,7 +234,14 @@ def enrich_with_manifests(articles: list[dict], categories_manifest: dict, autho
     return articles
 
 
-def render_card(art: dict) -> str:
+def load_small_images(root: Path, name: str) -> dict:
+    """小图对照表（#11125）：原图地址 → 压小的图。只给分类页和博客列表页用；没有表就全用原图。"""
+    p = root / 'assets' / name
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
+
+
+def render_card(art: dict, card_images: dict | None = None, first: bool = False) -> str:
+    """card_images、first 只由分类页和博客列表页传入；标签页、作者页不传，照旧用原图。"""
     title = html_escape(art.get('title', 'Untitled'))
     excerpt = html_escape(art.get('excerpt', ''))
     author = html_escape(art.get('author', ''))
@@ -245,6 +252,8 @@ def render_card(art: dict) -> str:
     read_time = html_escape(art.get('readTime', '5 Min. Lesezeit'))
     url = art.get('url', '#')
     thumb = art.get('thumbnail') or DEFAULT_THUMBNAIL
+    thumb = (card_images or {}).get(thumb, thumb)
+    loading = 'fetchpriority="high"' if first else 'loading="lazy"'  # 首屏第一张不延迟加载
 
     try:
         formatted_date = datetime.strptime(date, '%Y-%m-%d').strftime('%b %d, %Y')
@@ -265,7 +274,7 @@ def render_card(art: dict) -> str:
 
     return f'''<article class="blog-card" data-category-slug="{cat_slug}" data-author-slug="{author_slug}">
   <a href="{url}" class="blog-card-img-wrap">
-    <img src="{thumb}" alt="{title}" class="blog-card-img" loading="lazy" onerror="this.src='{DEFAULT_THUMBNAIL}'">
+    <img src="{thumb}" alt="{title}" class="blog-card-img" {loading} onerror="this.src='{DEFAULT_THUMBNAIL}'">
   </a>
   <div class="blog-card-body">
     <span class="blog-card-category">{cat_link}</span>
@@ -349,7 +358,8 @@ def ssr_blog_list(root: Path, articles: list[dict], categories_manifest: dict, a
         target = root / 'blogs.html'
     if not target.exists():
         return False
-    cards = '\n'.join(render_card(a) for a in articles) if articles else \
+    card_images = load_small_images(root, 'blog-card-images.json')
+    cards = '\n'.join(render_card(a, card_images, first=(i == 0)) for i, a in enumerate(articles)) if articles else \
             '<p class="empty-state">Demnächst neue Artikel.</p>'
     filter_html = render_blog_filter(categories_manifest.get('categories', []))
     sidebar_html = render_sidebar(
@@ -470,6 +480,8 @@ def ssr_category_pages(root: Path, articles: list[dict], categories_manifest: di
         by_slug[a['categorySlug']].append(a)
 
     updated = 0
+    card_images = load_small_images(root, 'blog-card-images.json')
+    hero_images = load_small_images(root, 'category-hero-images.json')
     for cat in categories_manifest.get('categories', []):
         slug = cat['slug']
         name = cat['name']
@@ -511,6 +523,9 @@ def ssr_category_pages(root: Path, articles: list[dict], categories_manifest: di
             or og_image
             or DEFAULT_BG_IMAGES.get(slug, '')
         )
+        bg_image = hero_images.get(bg_image, bg_image)
+        # 顶部大图写在样式里，浏览器发现得晚；提前加载，手机上更快出现（#11125）
+        hero_preload = f'    <link rel="preload" as="image" href="{html_escape(bg_image, quote=True)}" fetchpriority="high">\n' if bg_image else ''
         # 使用单引号包 URL，避免与外层 style="..." 的双引号冲突（会截断属性）
         bg_image_url = f", url('{html_escape(bg_image, quote=True)}')" if bg_image else ''
 
@@ -522,7 +537,7 @@ def ssr_category_pages(root: Path, articles: list[dict], categories_manifest: di
         )
 
         arts = by_slug.get(slug, [])
-        cards = '\n'.join(render_card(a) for a in arts) if arts else \
+        cards = '\n'.join(render_card(a, card_images) for a in arts) if arts else \
                 f'<p class="empty-state">No {name} articles yet. New articles will appear here.</p>'
 
         sections_html = render_sections(cat.get('sections', []))
@@ -541,6 +556,7 @@ def ssr_category_pages(root: Path, articles: list[dict], categories_manifest: di
             hero_badge=hero_badge,
             hero_cta=hero_cta,
             bg_image_url=bg_image_url,
+            hero_preload=hero_preload,
             sidebar_html=sidebar_html,
             brand=html_escape(brand),
             domain=html_escape(domain),
@@ -641,7 +657,7 @@ CATEGORY_PAGE_TEMPLATE = '''<!DOCTYPE html>
 
     <meta name="robots" content="index, follow, max-image-preview:large">
 
-    <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
+{hero_preload}    <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
     <link href="/assets/css/bootstrap-icons.min.css" rel="stylesheet">
     <link href="/assets/css/global.css" rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/topbar.css?v=20260419-4">
