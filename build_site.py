@@ -311,11 +311,14 @@ def build_paginated_json(articles: list[dict], out_dir: Path) -> tuple[int, int]
     for p in out_dir.glob('blogs-page-*.json'):
         p.unlink()
 
+    small = load_small_images(out_dir.parent, 'blog-card-images.json')
     for page in range(1, total_pages + 1):
         start = (page - 1) * POSTS_PER_PAGE
         page_data = {
             'pageNumber': page,
-            'blogs': articles[start:start + POSTS_PER_PAGE]
+            # cardThumbnail = 压小的卡片图，只给博客列表页的脚本用；没有小图就不写，脚本照旧用 thumbnail（#11125）
+            'blogs': [{**a, 'cardThumbnail': small[a['thumbnail']]} if a.get('thumbnail') in small else a
+                      for a in articles[start:start + POSTS_PER_PAGE]]
         }
         write_json(out_dir / f'blogs-page-{page}.json', page_data)
     return total, total_pages
