@@ -7,7 +7,7 @@
 
     logo: {
       text: 'Sport Fertigung',
-      image: '/assets/images/logo.svg',
+      image: 'https://img.berunactivewear.com/brand/sportfertigung.com/logo.svg',
       link: '/'
     },
 

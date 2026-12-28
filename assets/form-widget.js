@@ -84,11 +84,24 @@
       miniNum2: 'NDA', miniLbl2: 'sur demande',
       trust: 'Réponse sous 2 jours ouvrés · NDA sur demande · Frais d\'échantillon offerts après la première commande'
     }, de: {
+      heading: 'Starten Sie Ihr Projekt mit einer echten Fabrik',
+      sub: 'Senden Sie uns Ihr Techpack. Wir melden uns binnen eines Werktags mit MOQ-Aufteilung je Größe, Musterzeitplan und FOB-Angebot.',
       nameLabel: 'Name', namePlaceholder: 'Ihr Name',
       emailLabel: 'E-Mail', emailPlaceholder: 'sie@firma.com',
       phoneLabel: 'Telefon / WhatsApp (optional)', phonePlaceholder: '+49 170 0000000',
       msgLabel: 'Nachricht', msgPlaceholder: 'Was brauchen Sie, wie viele Stück und bis wann?',
-      button: 'Anfrage senden'
+      button: 'Anfrage senden',
+      sideKicker: 'Ihre Anfrage',
+      sideHeading: 'Was wir vor der Antwort prüfen',
+      sideText: 'Schon mit unserer ersten Antwort können Sie einschätzen, ob sich ein ausführliches Gespräch lohnt.',
+      checks: [
+        'Produktart, Größenverteilung und realistische MOQ-Aufteilung',
+        'Stoffauswahl, Musterablauf und Stand des Schnitts',
+        'Lieferzeit, FOB-Bedingungen und verfügbare QC-Unterlagen'
+      ],
+      miniNum1: '1 Werktag', miniLbl1: 'erste Antwort',
+      miniNum2: 'NDA', miniLbl2: 'auf Anfrage',
+      trust: 'Antwort binnen eines Werktags · NDA auf Anfrage'
     }, pt: {}, it: {}, ja: {}, ar: {}
   };
 

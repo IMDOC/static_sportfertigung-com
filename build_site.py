@@ -608,9 +608,9 @@ def render_sidebar(current_type: str, current_slug: str, categories: list[dict],
         <ul class="sidebar-list sidebar-authors">{author_html}</ul>
       </div>
       <div class="sidebar-widget sidebar-cta">
-        <h3>Need a Factory Quote?</h3>
-        <p>MOQ from 100 pcs · OEM & ODM · Global shipping.</p>
-        <a href="/contact-us" class="sidebar-cta-btn">Get Quote <i class="bi bi-arrow-right"></i></a>
+        <h3>Angebot direkt vom Hersteller?</h3>
+        <p>MOQ ab 100 Stück · OEM & ODM · Weltweiter Versand.</p>
+        <a href="/kontakt" class="sidebar-cta-btn">Angebot anfordern <i class="bi bi-arrow-right"></i></a>
       </div>
     </aside>'''
 
@@ -729,7 +729,7 @@ CATEGORY_PAGE_TEMPLATE = '''<!DOCTYPE html>
 
 <script src="/assets/js/bootstrap.bundle.min.js"></script>
 <script src="/assets/topbar.js"></script>
-<script src="/assets/dynamic-menu.js"></script>
+<script src="/assets/dynamic-menu.js?v=2"></script>
 <script>
     window.FooterConfig = {{
         configFile: '/assets/footer-config.json',
@@ -737,7 +737,7 @@ CATEGORY_PAGE_TEMPLATE = '''<!DOCTYPE html>
         containerId: 'footer-container'
     }};
 </script>
-<script src="/assets/footer.js"></script>
+<script src="/assets/footer.js?v=2"></script>
 
 <script defer src="/assets/track.js" data-website-id="341de7ad-8560-413e-9d76-86e775f0ceff" data-site-key="K3tL9H6MxNVFLd-FDP1g_5J8" data-no-storage="1"></script>
 </body>
@@ -841,7 +841,7 @@ TAG_PAGE_TEMPLATE = '''<!DOCTYPE html>
 
 <script src="/assets/js/bootstrap.bundle.min.js"></script>
 <script src="/assets/topbar.js"></script>
-<script src="/assets/dynamic-menu.js"></script>
+<script src="/assets/dynamic-menu.js?v=2"></script>
 <script>
     window.FooterConfig = {{
         configFile: '/assets/footer-config.json',
@@ -849,7 +849,7 @@ TAG_PAGE_TEMPLATE = '''<!DOCTYPE html>
         containerId: 'footer-container'
     }};
 </script>
-<script src="/assets/footer.js"></script>
+<script src="/assets/footer.js?v=2"></script>
 
 <script defer src="/assets/track.js" data-website-id="341de7ad-8560-413e-9d76-86e775f0ceff" data-site-key="K3tL9H6MxNVFLd-FDP1g_5J8" data-no-storage="1"></script>
 </body>
@@ -879,6 +879,8 @@ def build_tag_pages(root: Path, articles: list[dict], tags_manifest: dict, categ
         slug = tag_obj['slug']
         name = tag_obj['name']
         desc = tag_obj.get('description', f'Artikel mit Tag {name}.')
+        # 后台自动登记的新标签带英文默认说明，这里统一换成德语（#11127）
+        desc = re.sub(r'^Articles and resources tagged (.+?)\.?$', r'Artikel und Ratgeber zum Thema \1.', desc)
         arts = by_slug.get(slug, [])
 
         sidebar_html = render_sidebar(

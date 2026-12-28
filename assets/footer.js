@@ -6,7 +6,7 @@
     configFile: '/assets/footer-config.json',
 
     company: {
-      logo: 'https://img.berunactivewear.com/assets/images/logo.svg',
+      logo: '/assets/images/logo-footer.svg',
       name: 'Sport Fertigung',
       description: 'Auftragsfertiger für maßgeschneiderte Sport- und Activewear: OEM/ODM-Produktion für globale Marken, Distributoren und Handelsmarken-Unternehmen. MOQ, Muster, QC- und Konformitätsunterlagen werden beim RFQ geteilt.',
       socialLinks: [
@@ -122,18 +122,18 @@
 
     footer.innerHTML = `
       <div class="ft-container">
-        <div class="ft-proof" aria-label="Vue de l’usine">
+        <div class="ft-proof" aria-label="Blick in die Fertigung">
           <div class="ft-proof-item">
             <span class="ft-proof-num">2017</span>
-            <span class="ft-proof-label">factory floor since</span>
+            <span class="ft-proof-label">Produktion seit</span>
           </div>
           <div class="ft-proof-item">
             <span class="ft-proof-num">12</span>
-            <span class="ft-proof-label">production lines</span>
+            <span class="ft-proof-label">Produktionslinien</span>
           </div>
           <div class="ft-proof-item">
             <span class="ft-proof-num">QC</span>
-            <span class="ft-proof-label">files shared during RFQ</span>
+            <span class="ft-proof-label">Dokumente zur Angebotsanfrage</span>
           </div>
         </div>
         <div class="ft-grid">
