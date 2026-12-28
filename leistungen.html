@@ -573,6 +573,12 @@
       }
       .timeline-step__desc { max-width: none; }
     }
+    /* Handy: Name, Text und Dauer untereinander, links Platz für Punkt und Linie */
+    @media (max-width: 767px) {
+      .timeline-step { display: block; width: 100%; min-height: 48px; padding-left: 64px; }
+      .timeline-step__num { position: absolute; left: 0; top: 0; }
+      .timeline-step__title { padding-top: 2px; }
+    }
 
     /* ===== S4: Quick Reference Stats ===== */
     .qref-strip {

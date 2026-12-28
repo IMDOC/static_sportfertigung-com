@@ -549,9 +549,13 @@
       grid-template-columns: repeat(5, 1fr);
       gap: clamp(16px, 2vw, 24px);
     }
-    @media (max-width: 1100px) { .custom-list { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1399px) { .custom-list { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 700px) { .custom-list { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 460px) { .custom-list { grid-template-columns: 1fr; } }
+    @media (max-width: 1399px) {
+      .custom-item, .custom-item__text { min-width: 0; }
+      .custom-item__text { overflow-wrap: break-word; hyphens: auto; }
+    }
     .custom-item {
       display: flex;
       gap: 16px;

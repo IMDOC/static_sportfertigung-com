@@ -432,16 +432,17 @@
     .faq-item__a p{margin:0}
 
     /* S10 Cert + Quote + Logo wall */
-    .cs{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,2vw,24px);background:#F7FAF7;border:1px solid rgba(24,24,27,.09);border-radius:12px;padding:clamp(24px,3vw,36px);margin-bottom:clamp(32px,4vw,56px);box-shadow:var(--ring)}
-    .cc{text-align:center;background:#fff;border:1px solid rgba(24,24,27,.09);border-radius:8px;padding:14px 10px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;box-shadow:var(--ring)}
+    .cs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,24px);background:#F7FAF7;border:1px solid rgba(24,24,27,.09);border-radius:12px;padding:clamp(24px,3vw,36px);margin-bottom:clamp(32px,4vw,56px);box-shadow:var(--ring)}
+    .cc{min-width:0;overflow-wrap:anywhere;hyphens:auto;text-align:center;background:#fff;border:1px solid rgba(24,24,27,.09);border-radius:8px;padding:14px 10px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;box-shadow:var(--ring)}
     .cc:hover{transform:translateY(-2px);box-shadow:var(--s2);border-color:rgba(213,31,42,.18)}
     .cc img{width:100%;aspect-ratio:3/2;object-fit:contain;border-radius:6px;margin-bottom:10px;background:#fff;padding:8px}
     .cc__n{font-size:.8125rem;font-weight:700;color:var(--ct);margin-bottom:4px}
     .cc__id{font-size:.6875rem;font-family:'Courier New',monospace;color:#4B5563;margin-bottom:6px;word-break:break-all;letter-spacing:.02em}
     .cc__why{font-size:.7rem;color:#5B6670;line-height:1.45;margin:0 0 8px}
     .cc__lk{font-size:.6875rem;color:var(--c1);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(220,38,38,.3);padding-bottom:1px;transition:border-color .2s ease}.cc__lk:hover{border-color:var(--c1)}.cc__lk::after{content:' →'}
-    @media(max-width:767px){.cs{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:575px){.cs{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:767px){.cs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:575px){.cs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.sh2{overflow-wrap:break-word;hyphens:auto}}
 
     .quote-card{max-width:720px;margin:0 auto clamp(32px,4vw,56px);background:linear-gradient(180deg,#F7FAF7 0%,#fff 100%);border:1px solid rgba(24,24,27,.09);border-left:4px solid var(--c1);border-radius:12px;padding:clamp(24px,3vw,36px);box-shadow:var(--s1);position:relative}
     .quote-card__q{position:absolute;top:8px;left:18px;font-size:4rem;line-height:1;color:var(--c1);opacity:.18;font-family:Georgia,serif}
